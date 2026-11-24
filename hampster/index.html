@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!--Created by GeoCities Home Page Generator-->
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Keywords" NAME="Keywords" CONTENT="Hamster Dance, Hampster Dance, The Hamster Dance, Dancing hamster's, original, MeHampster, hamster, web, star, pet, dedodedo, hamster care, Hampton Hampster, karate, racing, hamster house, home, castle, hamster dancing, rodent, pine bedding, wheel, water bottle, drag racing, Hampton Hampster's Hamster House">
+<TITLE>The Hampster Dance</TITLE>
+<LINK REL="icon" TYPE="image/gif" HREF="hamster-hammy.gif">
+<STYLE>
+  /* Always reserve the scrollbar so the dance floor width stays stable */
+  html { width: 100%; overflow-y: scroll; }
+  body {
+    max-width: 770px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: Times New Roman, serif;
+  }
+  a { color: #0000FF; }
+  a:visited { color: #551A8B; }
+
+  /* Break dance floor out of the body max-width constraint */
+  #dance-floor {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    justify-content: flex-start;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .row img {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* "Click to dance" banner: only shown when the browser blocks the music */
+  #dance-prompt {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: 90vw;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: #FFFF00;
+    border: 4px ridge #FF00FF;
+    color: #FF0000;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+  }
+  #dance-prompt img { flex-shrink: 0; }
+  #dance-prompt .blink { animation: blink 1s steps(1, end) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) {
+    #dance-prompt .blink { animation: none; }
+  }
+</STYLE>
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#0000FF" VLINK="#551A8B">
+
+<audio id="ded" src="originaldedodedo.mp3" autoplay loop preload="auto"></audio>
+<button type="button" id="dance-prompt">
+  <img src="hamster-hammy.gif" width="30" height="35" alt="">
+  <span class="blink">Click to make the hamsters dance!</span>
+  <img src="hamster-hammy.gif" width="30" height="35" alt="">
+</button>
+<div id="dance-floor"></div>
+
+<BR><BR>
+
+<CENTER>
+  <A HREF="https://www.linkedin.com/in/eliseworthy/">LinkedIn</A><BR>
+  <A HREF="https://twitter.com/eliseworthy">Twitter</A><BR>
+  <A HREF="https://mewie.com">mewie.com</A><BR>
+  <A HREF="https://rikeripsum.net">rikeripsum.net</A>
+</CENTER>
+
+<BR>
+<HR>
+
+<CENTER><B>
+This page hosted by <A HREF="#">GeoCities</A>
+&nbsp; Get your own <A HREF="#">Free Home Page</A>
+</B></CENTER>
+
+<BR>
+
+<CENTER>
+  <P>&copy; copyright by Deidre LaCarte</P>
+  <P><FONT FACE="arial" SIZE="1"><A HREF="#">FastCounter by LinkExchange</A></FONT></P>
+  <P>&copy; 1997 <A HREF="mailto:mehampster@aol.com"><I>mehampster@aol.com</I></A><BR>
+  Last Updated November 14, 1999</P>
+</CENTER>
+
+<SCRIPT>
+  // Scale all GIFs to the same height, preserving aspect ratio
+  var TARGET_H = 70;
+  var gifs = [
+    { src: 'hamster-spins.gif', w: 54,  h: 70  },
+    { src: 'b5K.gif',           w: 200, h: 200 },
+    { src: 'squirrel.gif',      w: 117, h: 163 },
+    { src: 'hamster-hammy.gif', w: 60,  h: 70  },
+  ].map(function(g) {
+    var scale = TARGET_H / g.h;
+    return { src: g.src, w: Math.round(g.w * scale), h: TARGET_H };
+  });
+
+  // Row pattern matching original: anin, hamu, anin, gerbil, anin, hamwalk, anin, anin, hamu ...
+  var pattern = [0, 1, 0, 2, 0, 3, 0, 1, 0, 2, 0, 3, 0, 1, 0, 2, 0, 3, 0];
+
+  function buildRows() {
+    var container = document.getElementById('dance-floor');
+    container.innerHTML = '';
+    // clientWidth excludes the vertical scrollbar, unlike innerWidth / 100vw
+    var maxW = document.documentElement.clientWidth;
+    container.style.width = maxW + 'px';
+
+    pattern.forEach(function(gifIdx) {
+      var gif = gifs[gifIdx];
+      var count = Math.floor(maxW / gif.w);
+      if (count < 1) count = 1;
+
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      for (var i = 0; i < count; i++) {
+        var img = document.createElement('img');
+        img.src = gif.src;
+        img.width = gif.w;
+        img.height = gif.h;
+        img.border = 0;
+        row.appendChild(img);
+      }
+      container.appendChild(row);
+    });
+  }
+
+  buildRows();
+  window.addEventListener('resize', buildRows);
+
+  // Start the music as soon as the page loads. Most browsers block sound
+  // until the visitor interacts with the page; when that happens, show the
+  // "click to dance" banner and start on the first click, tap, or keypress.
+  // Browsers report a block in different ways (Safari may reject with a
+  // different error, pause the music, or say nothing at all), so the banner
+  // simply follows whether the music is actually playing.
+  var aud = document.getElementById('ded');
+  var dancePrompt = document.getElementById('dance-prompt');
+  function showPrompt() { if (aud.paused) dancePrompt.style.display = 'flex'; }
+  function hidePrompt() { dancePrompt.style.display = 'none'; }
+  function tryPlay() {
+    if (!aud.paused) return;
+    var p = aud.play();
+    if (p && p.catch) p.catch(showPrompt);
+  }
+  ['pointerdown', 'click', 'keydown', 'touchend'].forEach(function(e){
+    document.addEventListener(e, tryPlay, true);
+  });
+  aud.addEventListener('playing', hidePrompt);
+  aud.addEventListener('pause', showPrompt);
+  tryPlay();
+  // If the music still isn't playing after a moment, show the banner.
+  setTimeout(showPrompt, 1500);
+</SCRIPT>
+
+</BODY>
+</HTML>
