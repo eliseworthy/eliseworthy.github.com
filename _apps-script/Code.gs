@@ -12,6 +12,11 @@
  * Settings live in CONFIG below. After editing, use
  * Deploy > Manage deployments > Edit > Version: New version, so the
  * web app URL stays the same.
+ *
+ * Video call link: set a Script Property named MEETING_URL (Project Settings >
+ * Script Properties) to a Zoom or other meeting room link, and every booking
+ * uses it. It lives there, not in this file, so it stays out of the public repo.
+ * Without it, each booking gets its own Google Meet link.
  */
 
 const CONFIG = {
@@ -96,16 +101,17 @@ function doPost(e) {
     }
 
     const created = createBookingEvent_(input);
+    const call = callDetails_(created);
     countBooking_(input.email);
     clearSlotsCache_();
-    notifyOwner_(input, created);
+    notifyOwner_(input, created, call);
 
     return json_({
       ok: true,
       title: CONFIG.meetingTypes[input.type].title,
       start: input.start.toISOString(),
       end: input.end.toISOString(),
-      meetLink: created.hangoutLink || null,
+      meetingType: call.type,
     });
   } catch (err) {
     console.error(err);
@@ -210,14 +216,30 @@ function validateBooking_(body) {
   return { type: type, name: name, email: email, notes: notes, start: start, end: end };
 }
 
+/** The shared meeting room link from Script Properties, or null to use Google Meet. */
+function meetingUrl_() {
+  const url = String(PropertiesService.getScriptProperties().getProperty('MEETING_URL') || '').trim();
+  return /^https:\/\//.test(url) ? url : null;
+}
+
+/** Which video call a created event uses: { type: 'zoom' | 'meet' | 'link' | null, url }. */
+function callDetails_(created) {
+  const url = meetingUrl_();
+  if (url) return { type: /zoom\.us\//.test(url) ? 'zoom' : 'link', url: url };
+  return created.hangoutLink ? { type: 'meet', url: created.hangoutLink } : { type: null, url: null };
+}
+
 function createBookingEvent_(input) {
   const mt = CONFIG.meetingTypes[input.type];
-  const description = [
+  const room = meetingUrl_();
+  const description = [];
+  if (room) description.push('Join the video call: ' + room, '');
+  description.push(
     'Booked via eliseworthy.com/book',
     '',
     'Name: ' + input.name,
-    'Email: ' + input.email,
-  ];
+    'Email: ' + input.email
+  );
   if (input.notes) description.push('', 'Notes:', input.notes);
 
   const event = {
@@ -228,19 +250,24 @@ function createBookingEvent_(input) {
     attendees: [{ email: input.email, displayName: input.name }],
     guestsCanModify: false,
     reminders: { useDefault: true },
-    conferenceData: {
-      createRequest: {
-        requestId: Utilities.getUuid(),
-        conferenceSolutionKey: { type: 'hangoutsMeet' },
-      },
-    },
     extendedProperties: { private: { bookedVia: 'eliseworthy.com/book', meetingType: input.type } },
   };
 
+  if (room) {
+    event.location = room;
+    return Calendar.Events.insert(event, CONFIG.calendarId, { sendUpdates: 'all' });
+  }
+
+  event.conferenceData = {
+    createRequest: {
+      requestId: Utilities.getUuid(),
+      conferenceSolutionKey: { type: 'hangoutsMeet' },
+    },
+  };
   return Calendar.Events.insert(event, CONFIG.calendarId, { conferenceDataVersion: 1, sendUpdates: 'all' });
 }
 
-function notifyOwner_(input, created) {
+function notifyOwner_(input, created, call) {
   try {
     const mt = CONFIG.meetingTypes[input.type];
     const when = Utilities.formatDate(input.start, CONFIG.timeZone, "EEEE, MMMM d 'at' h:mm a z");
@@ -249,7 +276,7 @@ function notifyOwner_(input, created) {
       '',
       'When: ' + when,
     ];
-    if (created.hangoutLink) lines.push('Meet: ' + created.hangoutLink);
+    if (call && call.url) lines.push('Video call: ' + call.url);
     if (input.notes) lines.push('', 'Notes:', input.notes);
     if (created.htmlLink) lines.push('', 'Event: ' + created.htmlLink);
     MailApp.sendEmail({
@@ -312,4 +339,5 @@ function authorize() {
   console.log('Open 30-minute slots in the next ' + CONFIG.daysAhead + ' days: ' + slots.length);
   console.log('First few: ' + slots.slice(0, 3).join(', '));
   console.log('Owner email: ' + Session.getEffectiveUser().getEmail());
+  console.log('Video call: ' + (meetingUrl_() ? 'MEETING_URL is set, bookings use it' : 'no MEETING_URL, bookings get Google Meet links'));
 }

@@ -147,6 +147,12 @@ p {
   font-weight: 700;
 }
 
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
 /* Body and sidebar */
 
 .layout {

@@ -280,7 +280,7 @@
       : new Promise(function (resolve) { setTimeout(function () { resolve({ ok: true }); }, 700); });
 
     send.then(function (res) {
-      if (res.ok) return showDone(payload);
+      if (res.ok) return showDone(payload, res);
       if (res.code === 'slot_unavailable') {
         showStep('time');
         return loadSlots('That time was just taken. Here are the latest open times.');
@@ -300,11 +300,13 @@
     el.hidden = false;
   }
 
-  function showDone(payload) {
+  function showDone(payload, res) {
+    var call = res && res.meetingType === 'zoom' ? 'the Zoom link'
+      : res && res.meetingType === 'meet' ? 'a Google Meet link' : 'the video call link';
     $('done-summary').textContent = TYPES[state.type].title + ' with Elise Worthy on ' + describeSlot(payload.start) + '.';
     $('done-invite').textContent = BOOKING_API
-      ? 'A calendar invite with a Google Meet link is on its way to ' + payload.email + '.'
-      : 'Preview mode, so nothing was booked. Once the calendar is connected, a Google Meet invite goes to ' + payload.email + '.';
+      ? 'A calendar invite with ' + call + ' is on its way to ' + payload.email + '.'
+      : 'Preview mode, so nothing was booked. Once the calendar is connected, an invite goes to ' + payload.email + '.';
     showStep('done');
   }
 
