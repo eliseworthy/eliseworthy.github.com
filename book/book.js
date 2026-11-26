@@ -134,6 +134,7 @@
       renderCalendar();
       renderTimes();
       if (message) showStatus(message);
+      else $('live').textContent = 'Open times loaded. The first available day is ' + fmtDay(state.day) + '.';
     }).catch(function () {
       if (request !== state.request) return;
       showStatus('Couldn’t load open times. <button type="button" class="link-button" id="retry">Try again</button> or <a href="https://www.linkedin.com/in/eliseworthy/">message me on LinkedIn</a>.', true);
