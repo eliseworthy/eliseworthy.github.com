@@ -328,3 +328,405 @@ footer p {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Booking page (/book)                                                */
+/* ------------------------------------------------------------------ */
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.book main {
+  max-width: 54rem;
+}
+
+.book main section + section {
+  margin-top: 0;
+}
+
+.book-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 6px solid var(--evergreen);
+}
+
+.wordmark {
+  color: var(--evergreen);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  text-decoration: none;
+}
+
+.wordmark::after {
+  content: "";
+  display: inline-block;
+  width: 0.09em;
+  height: 0.72em;
+  margin-left: 0.08em;
+  background: var(--marigold);
+}
+
+.book-title {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0.75rem;
+  color: var(--evergreen);
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.book-lede {
+  max-width: var(--measure);
+  font-size: 1.25rem;
+}
+
+.notice {
+  max-width: var(--measure);
+  padding: 0.75rem 1rem;
+  background: #FFF4CC;
+  border-left: 6px solid var(--marigold);
+}
+
+.step {
+  margin-top: 2.5rem;
+}
+
+.step h2:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* Step 1: meeting types */
+
+.types {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.type-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+  border: 2px solid #C9D6CF;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.type-option:hover {
+  border-color: var(--evergreen);
+  background: var(--sage);
+}
+
+.type-name {
+  color: var(--evergreen);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+.type-length {
+  color: var(--evergreen);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 68%;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-desc {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Choice summaries and small text buttons */
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--sage);
+}
+
+.choice p {
+  margin: 0;
+  color: var(--evergreen);
+  font-weight: 700;
+}
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--evergreen);
+  text-decoration: underline;
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration-color: var(--evergreen);
+}
+
+/* Step 2: calendar and times */
+
+.tz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.tz-row label {
+  color: var(--muted);
+}
+
+select,
+input,
+textarea {
+  font: inherit;
+  color: var(--ink);
+}
+
+.tz-row select {
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid #C9D6CF;
+  background: var(--paper);
+}
+
+.status {
+  max-width: var(--measure);
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.status.is-problem {
+  color: var(--ink);
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.cal-nav {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.cal-nav h3 {
+  margin: 0;
+  color: var(--evergreen);
+  text-align: center;
+}
+
+.cal-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  border: 0;
+  color: var(--evergreen);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal-arrow:disabled {
+  color: #C9D6CF;
+  cursor: default;
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.cal-weekdays {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.cal-day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: #9AA8A3;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button.cal-day {
+  padding: 0;
+  background: var(--sage);
+  border: 0;
+  color: var(--evergreen);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.cal-day:hover {
+  background: #D3E2D9;
+}
+
+button.cal-day[aria-pressed="true"] {
+  background: var(--evergreen);
+  color: var(--paper);
+}
+
+.times-panel h3 {
+  margin: 0.55rem 0 1rem;
+  color: var(--evergreen);
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.time {
+  padding: 0.6rem 0.5rem;
+  background: var(--paper);
+  border: 2px solid var(--evergreen);
+  color: var(--evergreen);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.time:hover {
+  background: var(--evergreen);
+  color: var(--paper);
+}
+
+/* Step 3: details form */
+
+form {
+  max-width: 30rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--paper);
+  border: 2px solid #C9D6CF;
+  border-radius: 0;
+}
+
+.field input:focus,
+.field textarea:focus,
+.tz-row select:focus {
+  border-color: var(--evergreen);
+  outline: 3px solid var(--marigold);
+  outline-offset: 0;
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-error {
+  padding: 0.6rem 0.9rem;
+  background: #FCEBEA;
+  border-left: 6px solid #A3231F;
+  color: #7A1A17;
+}
+
+.btn {
+  padding: 0.8rem 1.4rem;
+  background: var(--evergreen);
+  border: 0;
+  color: var(--paper);
+  font-weight: 700;
+  font-stretch: 110%;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #163A31;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--evergreen);
+  outline-offset: 3px;
+}
+
+button.cal-day:focus-visible,
+.time:focus-visible,
+.btn:focus-visible {
+  outline-color: var(--marigold);
+}
+
+@media (max-width: 760px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .calendar {
+    max-width: 22rem;
+  }
+}

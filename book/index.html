@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a time | Elise Worthy</title>
+  <meta name="description" content="Book a quick chat, intro call or working session with Elise Worthy.">
+  <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script src="book.js" defer></script>
+</head>
+<body>
+  <div class="page book">
+    <header class="book-header">
+      <a class="wordmark" href="../">Elise Worthy</a>
+    </header>
+
+    <main>
+      <h1 class="book-title">Book a time</h1>
+      <p class="book-lede">Pick a meeting and a time that works for you. You'll get a calendar invite with a Google Meet link.</p>
+      <p class="notice" id="preview-notice" hidden>Preview mode: these are sample times, and nothing gets booked.</p>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+
+      <section class="step" id="step-type" aria-labelledby="h-type">
+        <h2 id="h-type" tabindex="-1">What kind of meeting?</h2>
+        <ul class="types">
+          <li>
+            <button type="button" class="type-option" data-type="quick">
+              <span class="type-name">Quick chat</span>
+              <span class="type-length">15 min</span>
+              <span class="type-desc">Short questions or a quick hello.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="type-option" data-type="intro">
+              <span class="type-name">Intro call</span>
+              <span class="type-length">30 min</span>
+              <span class="type-desc">A first conversation about what you're working on.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="type-option" data-type="session">
+              <span class="type-name">Working session</span>
+              <span class="type-length">60 min</span>
+              <span class="type-desc">Room to dig into a project together.</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="step" id="step-time" aria-labelledby="h-time" hidden>
+        <div class="choice">
+          <p id="choice-type"></p>
+          <button type="button" class="link-button" data-goto="type">Change meeting</button>
+        </div>
+        <h2 id="h-time" tabindex="-1">Pick a time</h2>
+        <div class="tz-row">
+          <label for="tz">Times shown in</label>
+          <select id="tz"></select>
+        </div>
+        <div class="status" id="time-status" hidden></div>
+        <div class="picker" id="picker" hidden>
+          <div class="calendar">
+            <div class="cal-nav">
+              <button type="button" class="cal-arrow" id="prev-month" aria-label="Previous month">&#8249;</button>
+              <h3 id="month-label"></h3>
+              <button type="button" class="cal-arrow" id="next-month" aria-label="Next month">&#8250;</button>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+          </div>
+          <div class="times-panel">
+            <h3 id="day-label"></h3>
+            <div class="times" id="times"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-details" aria-labelledby="h-details" hidden>
+        <div class="choice">
+          <p id="choice-when"></p>
+          <button type="button" class="link-button" data-goto="time">Change time</button>
+        </div>
+        <h2 id="h-details" tabindex="-1">Your details</h2>
+        <form id="details-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="notes">Anything I should know before we talk? <span class="optional">Optional</span></label>
+            <textarea id="notes" name="notes" rows="4" maxlength="2000"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn" id="submit">Book it</button>
+        </form>
+      </section>
+
+      <section class="step" id="step-done" aria-labelledby="h-done" hidden>
+        <h2 id="h-done" tabindex="-1">You're booked.</h2>
+        <p id="done-summary"></p>
+        <p id="done-invite"></p>
+        <p><a href="../">Back to eliseworthy.com</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Prefer to message? Find me on <a href="https://www.linkedin.com/in/eliseworthy/">LinkedIn</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
